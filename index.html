@@ -1,0 +1,504 @@
+<!DOCTYPE html>
+<html lang="en" class="scroll-smooth">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Course Portal – One Page</title>
+  <!-- Tailwind CDN -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    // Tailwind config: enable class-based dark mode + custom colors
+    tailwind.config = {
+      darkMode: 'class',
+      theme: { extend: {
+        colors: {
+          brand: {
+            50: '#eefdf5', 100:'#d6faea', 200:'#aef5d6', 300:'#7defc0', 400:'#3fe5a5',
+            500:'#14d39a', 600:'#0db58a', 700:'#0a9476', 800:'#0b7560', 900:'#0a5e50'
+          },
+          ink: { 50:'#f7f7fb', 900:'#0b1220' }
+        },
+        boxShadow: {
+          soft: '0 10px 30px rgba(0,0,0,0.08)',
+          glow: '0 0 0 6px rgba(20,211,154,0.15)'
+        },
+        borderRadius: { '2xl': '1.25rem' }
+      }}
+    }
+  </script>
+  <style>
+    /* Simple tooltip */
+    .tip::after{ content: attr(data-tip); position:absolute; left:50%; transform:translateX(-50%);
+      bottom:110%; white-space:nowrap; background:#0f172a; color:#e5e7eb; font-size:12px; padding:6px 8px; border-radius:8px; opacity:0; pointer-events:none; transition:.15s; }
+    .tip:hover::after{ opacity:1; }
+  </style>
+</head>
+<body class="bg-ink-50 text-gray-800 dark:bg-ink-900 dark:text-gray-100 selection:bg-brand-200/60">
+  <!-- ===== Navbar ===== -->
+  <nav class="fixed top-0 inset-x-0 z-40 bg-white/70 dark:bg-ink-900/70 backdrop-blur shadow">
+    <div class="max-w-7xl mx-auto px-4 md:px-6 h-16 flex items-center justify-between">
+      <a href="#top" class="flex items-center gap-2 font-extrabold text-lg"><span class="w-8 h-8 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500"></span>Course Portal</a>
+      <div class="hidden md:flex items-center gap-6 text-sm">
+        <a class="hover:text-brand-600" href="#syllabus">Syllabus</a>
+        <a class="hover:text-brand-600" href="#content">Content</a>
+        <a class="hover:text-brand-600" href="#notice">Notice</a>
+        <a class="hover:text-brand-600" href="#classnote">Classnote</a>
+        <a class="hover:text-brand-600" href="#suggestion">Suggestion</a>
+        <a class="hover:text-brand-600" href="#qbank">Q‑Bank</a>
+        <a class="hover:text-brand-600" href="#result">Result</a>
+      </div>
+      <div class="flex items-center gap-2">
+        <button id="darkToggle" class="relative p-2 rounded-full bg-gray-100 dark:bg-gray-800 hover:shadow-soft" title="Toggle theme" aria-label="Toggle theme">
+          <span id="themeIcon">🌙</span>
+        </button>
+        <button id="menuBtn" class="md:hidden p-2 rounded-lg bg-gray-100 dark:bg-gray-800" aria-label="Menu">☰</button>
+      </div>
+    </div>
+    <div id="mobileMenu" class="md:hidden hidden border-t border-gray-200/60 dark:border-gray-700/60">
+      <div class="px-4 py-3 grid grid-cols-2 gap-3 text-sm">
+        <a class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" href="#syllabus">Syllabus</a>
+        <a class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" href="#content">Content</a>
+        <a class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" href="#notice">Notice</a>
+        <a class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" href="#classnote">Classnote</a>
+        <a class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" href="#suggestion">Suggestion</a>
+        <a class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" href="#qbank">Q‑Bank</a>
+        <a class="py-2 rounded-lg hover:bg-gray-100 dark:hover:bg-gray-800" href="#result">Result</a>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ===== Hero ===== -->
+  <header id="top" class="pt-24">
+    <div class="max-w-7xl mx-auto px-4 md:px-6">
+      <div class="rounded-2xl bg-gradient-to-br from-white to-gray-50 dark:from-[#0b1426] dark:to-[#0f1a33] shadow-soft p-8 md:p-12 flex flex-col md:flex-row items-center gap-8">
+        <div class="flex-1">
+          <h1 class="text-3xl md:text-5xl font-black leading-tight">Welcome to <span class="text-transparent bg-clip-text bg-gradient-to-r from-brand-500 to-blue-500">Your Course</span></h1>
+          <p class="mt-3 text-gray-600 dark:text-gray-300">Syllabus, notes, notices, suggestions & question bank — all in one place.</p>
+          <div class="mt-6 flex flex-wrap gap-3">
+            <a href="#syllabus" class="px-5 py-3 rounded-xl bg-brand-500 text-white hover:shadow-glow">Go to Syllabus</a>
+            <a href="#content" class="px-5 py-3 rounded-xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70">Browse Content</a>
+          </div>
+        </div>
+        <div class="w-full md:w-[380px]">
+          <!-- Decorative ring -->
+          <div class="relative w-64 h-64 mx-auto">
+            <div class="absolute inset-0 rounded-full bg-gradient-to-tr from-brand-500/10 to-blue-500/10 blur-xl"></div>
+            <svg viewBox="0 0 120 120" class="relative w-full h-full">
+              <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(125,211,252,.25)" stroke-width="10"/>
+              <circle id="heroRing" cx="60" cy="60" r="52" fill="none" stroke="url(#g)" stroke-linecap="round" stroke-width="10" stroke-dasharray="327" stroke-dashoffset="100"/>
+              <defs>
+                <linearGradient id="g" x1="0" y1="0" x2="1" y2="1">
+                  <stop offset="0%" stop-color="#14d39a"/>
+                  <stop offset="100%" stop-color="#3b82f6"/>
+                </linearGradient>
+              </defs>
+              <text x="50%" y="50%" dominant-baseline="middle" text-anchor="middle" class="fill-gray-700 dark:fill-gray-200 text-[10px]">Interactive</text>
+              <text x="50%" y="62%" dominant-baseline="middle" text-anchor="middle" class="fill-gray-900 dark:fill-white font-bold text-[14px]">Course Portal</text>
+            </svg>
+          </div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="max-w-7xl mx-auto px-4 md:px-6 space-y-24 py-16">
+
+    <!-- ===== 1) Syllabus ===== -->
+    <section id="syllabus" class="space-y-8">
+      <div class="flex items-end justify-between">
+        <h2 class="text-2xl md:text-3xl font-extrabold">📚 Syllabus</h2>
+        <div class="text-sm text-gray-500 dark:text-gray-400">Edit chapter names & links inside HTML</div>
+      </div>
+
+      <!-- Chapter Cards (10) -->
+      <div class="grid grid-cols-2 sm:grid-cols-3 lg:grid-cols-5 gap-4">
+        <!-- Example card; duplicate & edit titles/links -->
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5">
+          <div class="flex items-center gap-3">
+            <span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">1</span>
+            <div>
+              <div class="font-semibold">Chapter 1</div>
+              <div class="text-xs text-gray-500">Introduction</div>
+            </div>
+          </div>
+          <span class="absolute top-3 right-3 text-xs px-2 py-0.5 rounded-full bg-gray-100 dark:bg-gray-700">Core</span>
+        </button>
+        <!-- Repeat 9 more cards -->
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">2</span><div><div class="font-semibold">Chapter 2</div><div class="text-xs text-gray-500">Basics</div></div></div></button>
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">3</span><div><div class="font-semibold">Chapter 3</div><div class="text-xs text-gray-500">Advanced I</div></div></div></button>
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">4</span><div><div class="font-semibold">Chapter 4</div><div class="text-xs text-gray-500">Advanced II</div></div></div></button>
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">5</span><div><div class="font-semibold">Chapter 5</div><div class="text-xs text-gray-500">Practice</div></div></div></button>
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">6</span><div><div class="font-semibold">Chapter 6</div><div class="text-xs text-gray-500">Lab</div></div></div></button>
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">7</span><div><div class="font-semibold">Chapter 7</div><div class="text-xs text-gray-500">Case</div></div></div></button>
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">8</span><div><div class="font-semibold">Chapter 8</div><div class="text-xs text-gray-500">Review</div></div></div></button>
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">9</span><div><div class="font-semibold">Chapter 9</div><div class="text-xs text-gray-500">Exam</div></div></div></button>
+        <button class="group relative rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition hover:-translate-y-0.5"><div class="flex items-center gap-3"><span class="w-10 h-10 rounded-xl bg-gradient-to-br from-brand-400 to-blue-500 grid place-items-center text-white font-bold">10</span><div><div class="font-semibold">Chapter 10</div><div class="text-xs text-gray-500">Final</div></div></div></button>
+      </div>
+
+      <!-- Running Chapter + Upcoming Class (distinct circular widgets) -->
+      <div class="flex flex-col md:flex-row items-center justify-center gap-8">
+        <!-- Running Chapter Progress -->
+        <div class="inline-block rounded-2xl p-6 bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 shadow-soft w-auto h-auto">
+          <div class="flex flex-col items-center">
+            <h3 class="font-bold text-lg text-center">Running Chapter</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300 mt-2">auto %</span>
+          </div>
+          <div class="mt-4 flex items-center justify-center gap-6">
+            <div class="relative w-auto h-auto min-w-[120px] min-h-[120px]">
+              <svg viewBox="0 0 120 120" class="w-32 h-32 md:w-40 md:h-40">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(148,163,184,.25)" stroke-width="12"/>
+                <circle id="progArc" cx="60" cy="60" r="52" fill="none" stroke="url(#pg)" stroke-linecap="round" stroke-width="12" stroke-dasharray="327" stroke-dashoffset="327"/>
+                <defs>
+                  <linearGradient id="pg" x1="0" y1="0" x2="1" y2="1"><stop offset="0%" stop-color="#14d39a"/><stop offset="100%" stop-color="#3b82f6"/></linearGradient>
+                </defs>
+                <text id="progName" x="50%" y="48%" text-anchor="middle" class="fill-gray-900 dark:fill-white font-bold text-[14px]">Ch‑5</text>
+                <text id="progTitle" x="50%" y="62%" text-anchor="middle" class="fill-gray-600 dark:fill-gray-300 text-[10px]">Algebra</text>
+                <text id="progPct" x="50%" y="76%" text-anchor="middle" class="fill-brand-600 dark:fill-brand-400 font-bold text-[12px]">70%</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+        <!-- Upcoming Class Timer -->
+        <div class="inline-block rounded-2xl p-6 bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 shadow-soft w-auto h-auto">
+          <div class="flex flex-col items-center">
+            <h3 class="font-bold text-lg text-center">Upcoming Class</h3>
+            <span class="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300 mt-2">live</span>
+          </div>
+          <div class="mt-4 flex items-center justify-center gap-6">
+            <div class="relative w-auto h-auto min-w-[120px] min-h-[120px]">
+              <svg viewBox="0 0 120 120" class="w-32 h-32 md:w-40 md:h-40">
+                <circle cx="60" cy="60" r="52" fill="none" stroke="rgba(148,163,184,.25)" stroke-width="12"/>
+                <circle id="timerArc" cx="60" cy="60" r="52" fill="none" stroke="#3b82f6" stroke-linecap="round" stroke-width="12" stroke-dasharray="327" stroke-dashoffset="0"/>
+                <text id="timerText" x="50%" y="48%" text-anchor="middle" class="fill-gray-900 dark:fill-white font-extrabold text-[16px]">25:00</text>
+                <text id="className" x="50%" y="62%" text-anchor="middle" class="fill-gray-600 dark:fill-gray-300 text-[10px]">Physics</text>
+                <text id="classTopic" x="50%" y="76%" text-anchor="middle" class="fill-gray-600 dark:fill-gray-300 text-[10px]">Optics</text>
+              </svg>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 2) Content (filterable) ===== -->
+    <section id="content" class="space-y-6">
+      <div class="flex items-end justify-between">
+        <h2 class="text-2xl md:text-3xl font-extrabold">📝 Content</h2>
+        <div class="text-sm text-gray-500 dark:text-gray-400">Use tag filters</div>
+      </div>
+      <div class="flex flex-wrap gap-2">
+        <button data-filter="all" class="tagBtn px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-700">All</button>
+        <button data-filter="math" class="tagBtn px-3 py-1.5 rounded-full bg-brand-500 text-white">Math</button>
+        <button data-filter="physics" class="tagBtn px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-700">Physics</button>
+        <button data-filter="chemistry" class="tagBtn px-3 py-1.5 rounded-full border border-gray-300 dark:border-gray-700">Chemistry</button>
+      </div>
+      <div id="articleGrid" class="grid sm:grid-cols-2 lg:grid-cols-3 gap-6">
+        <article data-tags="math" class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-6 shadow-soft hover:shadow-lg transition">
+          <h3 class="font-bold">Vectors – Basics</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Quick intro with examples.</p>
+          <div class="mt-3 flex gap-2"><span class="text-xs px-2 py-1 rounded-full bg-brand-50 text-brand-700 dark:bg-brand-500/10 dark:text-brand-300">Math</span></div>
+        </article>
+        <article data-tags="physics" class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-6 shadow-soft hover:shadow-lg transition">
+          <h3 class="font-bold">Optics – Lenses</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Focal length & diagrams.</p>
+          <div class="mt-3 flex gap-2"><span class="text-xs px-2 py-1 rounded-full bg-blue-50 text-blue-700 dark:bg-blue-500/10 dark:text-blue-300">Physics</span></div>
+        </article>
+        <article data-tags="chemistry" class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-6 shadow-soft hover:shadow-lg transition">
+          <h3 class="font-bold">Organic – Alkanes</h3>
+          <p class="text-sm text-gray-600 dark:text-gray-300">Nomenclature & reactions.</p>
+          <div class="mt-3 flex gap-2"><span class="text-xs px-2 py-1 rounded-full bg-green-50 text-green-700 dark:bg-green-500/10 dark:text-green-300">Chemistry</span></div>
+        </article>
+      </div>
+    </section>
+
+    <!-- ===== 3) Notice (slider) ===== -->
+    <section id="notice" class="space-y-6">
+      <h2 class="text-2xl md:text-3xl font-extrabold">📢 Notices</h2>
+      <div class="rounded-2xl overflow-hidden bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 shadow-soft">
+        <div class="flex items-center justify-between p-4 border-b border-gray-200/70 dark:border-gray-700/70">
+          <div class="font-semibold">Announcements</div>
+          <div class="flex items-center gap-2">
+            <button id="prevNotice" class="px-2 py-1 rounded-lg border border-gray-200 dark:border-gray-700">Prev</button>
+            <button id="nextNotice" class="px-2 py-1 rounded-lg bg-brand-500 text-white">Next</button>
+          </div>
+        </div>
+        <div class="relative">
+          <div id="noticeTrack" class="flex transition-transform duration-500 will-change-transform">
+            <div class="min-w-full p-6">📅 Friday class moved to 7:30 PM.</div>
+            <div class="min-w-full p-6">📝 Quiz on Monday – Chapter 3.</div>
+            <div class="min-w-full p-6">📥 Submit assignment by Sunday.</div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===== 4) Classnote (modal lectures) ===== -->
+    <section id="classnote" class="space-y-6">
+      <h2 class="text-2xl md:text-3xl font-extrabold">📒 Classnote</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+        <button class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition" onclick="openNotes('Chapter 1', [{n:'Lecture 1',f:'c1_l1.pdf'},{n:'Lecture 2',f:'c1_l2.pdf'}])">Chapter 1</button>
+        <button class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition" onclick="openNotes('Chapter 2', [{n:'Lecture 1',f:'c2_l1.pdf'}])">Chapter 2</button>
+      </div>
+    </section>
+
+    <!-- ===== 5) Suggestion (quick download) ===== -->
+    <section id="suggestion" class="space-y-6">
+      <h2 class="text-2xl md:text-3xl font-extrabold">💡 Suggestion</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+        <a href="suggestion_c1.pdf" download class="tip" data-tip="PDF • 1.2 MB">
+          <div class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 shadow-soft hover:shadow-lg transition text-center">Chapter 1</div>
+        </a>
+        <a href="suggestion_c2.pdf" download class="tip" data-tip="PDF • 980 KB">
+          <div class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 shadow-soft hover:shadow-lg transition text-center">Chapter 2</div>
+        </a>
+      </div>
+    </section>
+
+    <!-- ===== 6) Question Bank (options modal) ===== -->
+    <section id="qbank" class="space-y-6">
+      <h2 class="text-2xl md:text-3xl font-extrabold">❓ Question Bank</h2>
+      <div class="grid grid-cols-2 sm:grid-cols-4 lg:grid-cols-6 gap-4">
+        <button class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition" onclick="openQbank('Chapter 1')">Chapter 1</button>
+        <button class="rounded-2xl bg-white dark:bg-gray-800 border border-gray-200/70 dark:border-gray-700/70 p-4 text-left shadow-soft hover:shadow-lg transition" onclick="openQbank('Chapter 2')">Chapter 2</button>
+      </div>
+    </section>
+
+    <!-- ===== 7) Result (single CTA) ===== -->
+    <section id="result" class="space-y-6 text-center">
+      <h2 class="text-2xl md:text-3xl font-extrabold">📊 Result</h2>
+      <button id="resultBtn" class="inline-flex items-center gap-3 px-8 py-4 rounded-2xl bg-gradient-to-r from-brand-500 to-blue-600 text-white shadow-soft hover:shadow-glow hover:-translate-y-0.5 transition">
+        <span>Check Result</span>
+        <span>→</span>
+      </button>
+      <div class="text-sm text-gray-500 dark:text-gray-400">Set your result URL in JS.</div>
+    </section>
+  </main>
+
+  <!-- ===== Modals ===== -->
+  <!-- Classnote Modal -->
+  <div id="notesModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-gray-900 border border-gray-200/70 dark:border-gray-700/70 shadow-soft">
+      <div class="p-5 border-b border-gray-200/70 dark:border-gray-700/70 flex items-center justify-between">
+        <div class="font-bold" id="notesTitle">Chapter</div>
+        <button onclick="closeNotes()" class="px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-800">✕</button>
+      </div>
+      <div id="notesBody" class="p-5 space-y-2 max-h-[60vh] overflow-auto"></div>
+    </div>
+  </div>
+
+  <!-- QBank Modal -->
+  <div id="qbankModal" class="hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="w-full max-w-md rounded-2xl bg-white dark:bg-gray-900 border border-gray-200/70 dark:border-gray-700/70 shadow-soft">
+      <div class="p-5 border-b border-gray-200/70 dark:border-gray-700/70 flex items-center justify-between">
+        <div class="font-bold" id="qbankTitle">Chapter</div>
+        <button onclick="closeQbank()" class="px-3 py-1 rounded-lg bg-gray-100 dark:bg-gray-800">✕</button>
+      </div>
+      <div class="p-5 grid grid-cols-2 gap-3" id="qbankOpts">
+        <!-- Options injected by JS -->
+      </div>
+    </div>
+  </div>
+
+  <!-- ===== Scripts ===== -->
+  <script>
+    // --- Theme: persistent dark mode ---
+    const root = document.documentElement;
+    const themeBtn = document.getElementById('darkToggle');
+    const themeIcon = document.getElementById('themeIcon');
+    function setTheme(mode){
+      if(mode==='dark'){ root.classList.add('dark'); localStorage.setItem('theme','dark'); themeIcon.textContent='☀️'; }
+      else { root.classList.remove('dark'); localStorage.setItem('theme','light'); themeIcon.textContent='🌙'; }
+    }
+    const savedTheme = localStorage.getItem('theme') || (window.matchMedia('(prefers-color-scheme: dark)').matches ? 'dark':'light');
+    setTheme(savedTheme);
+    themeBtn.addEventListener('click', ()=> setTheme(root.classList.contains('dark') ? 'light' : 'dark'));
+
+    // --- Mobile menu ---
+    const menuBtn = document.getElementById('menuBtn');
+    const mobileMenu = document.getElementById('mobileMenu');
+    menuBtn?.addEventListener('click', ()=> mobileMenu.classList.toggle('hidden'));
+
+    // --- Running chapter progress (SVG dashoffset animation) ---
+       const progress = 65; // ✅ MANUALLY SET
+    const runningChapterName = "Chapter 3: Kinematics"; // ✅ MANUALLY SET
+
+    const CIRC = 2 * Math.PI * 52;
+    const progArc = document.getElementById('progArc');
+    const progPctText = document.getElementById('progPct');
+    const runningChapterLabel = document.getElementById('runningChapterLabel');
+
+    function renderProgress(){
+      const offset = CIRC * (1 - progress/100);
+      progArc.style.strokeDasharray = CIRC;
+      progArc.style.strokeDashoffset = offset;
+      progPctText.textContent = `${progress}%`;
+      if(runningChapterLabel) runningChapterLabel.textContent = runningChapterName;
+    }
+    renderProgress(); // ✅ Fixed, no buttons, no change by user
+
+    // --- Timer circle ---
+
+    const timerArc = document.getElementById('timerArc');
+    const timerText = document.getElementById('timerText');
+    const classNameEl = document.getElementById('className');
+    const classTopicEl = document.getElementById('classTopic');
+
+    // --- Auto schedule: next Sunday, Tuesday, Thursday at 4:00pm ---
+    const scheduleDays = [0, 2, 4]; // Sunday=0, Tuesday=2, Thursday=4
+    const classTime = { hour: 16, minute: 0 };
+    const className = "Physics 101";
+    const classTopic = "Oscillation";
+
+    function getNextClassDate(now = new Date()) {
+      let next = new Date(now);
+      next.setSeconds(0, 0);
+      let addDays = 0;
+      let today = now.getDay();
+      let nowMinutes = now.getHours() * 60 + now.getMinutes();
+      let classMinutes = classTime.hour * 60 + classTime.minute;
+      // Find next scheduled day
+      for (let i = 0; i < 7; i++) {
+        let d = (today + i) % 7;
+        if (scheduleDays.includes(d)) {
+          if (i === 0 && nowMinutes < classMinutes) {
+            addDays = 0;
+            break;
+          } else if (i > 0) {
+            addDays = i;
+            break;
+          }
+        }
+      }
+      next.setDate(now.getDate() + addDays);
+      next.setHours(classTime.hour, classTime.minute, 0, 0);
+      // If today and time passed, skip to next scheduled day
+      if (addDays === 0 && nowMinutes >= classMinutes) {
+        // Find next scheduled day after today
+        for (let i = 1; i <= 7; i++) {
+          let d = (today + i) % 7;
+          if (scheduleDays.includes(d)) {
+            next.setDate(now.getDate() + i);
+            break;
+          }
+        }
+        next.setHours(classTime.hour, classTime.minute, 0, 0);
+      }
+      return next;
+    }
+
+    function getTimeDiffSeconds(target, now = new Date()) {
+      return Math.max(0, Math.floor((target - now) / 1000));
+    }
+
+    function formatTimer(secs) {
+      const h = Math.floor(secs / 3600);
+      const m = Math.floor((secs % 3600) / 60);
+      const s = secs % 60;
+      if (h > 0) return `${String(h).padStart(2, '0')}:${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+      return `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    let nextClassDate = getNextClassDate();
+    let remain = getTimeDiffSeconds(nextClassDate);
+    let total = remain;
+
+    function drawTimer() {
+      remain = getTimeDiffSeconds(nextClassDate);
+      total = Math.max(total, remain);
+      const offset = CIRC * (1 - remain / Math.max(1, total));
+      timerArc.style.strokeDasharray = CIRC;
+      timerArc.style.strokeDashoffset = offset;
+      timerText.textContent = formatTimer(remain);
+      classNameEl.textContent = className;
+      classTopicEl.textContent = classTopic;
+    }
+    drawTimer();
+
+    // Auto countdown and reschedule
+    setInterval(() => {
+      remain = getTimeDiffSeconds(nextClassDate);
+      if (remain <= 0) {
+        // Schedule next class
+        nextClassDate = getNextClassDate();
+        total = getTimeDiffSeconds(nextClassDate);
+        remain = total;
+      }
+      drawTimer();
+    }, 1000);
+
+
+    // --- Content tag filter ---
+    const tagBtns = document.querySelectorAll('.tagBtn');
+    const articles = document.querySelectorAll('#articleGrid article');
+    tagBtns.forEach(btn=> btn.addEventListener('click', ()=>{
+      const tag = btn.dataset.filter;
+      tagBtns.forEach(b=> b.classList.remove('bg-brand-500','text-white'));
+      btn.classList.add('bg-brand-500','text-white');
+      articles.forEach(a=>{
+        const tags = a.dataset.tags.split(',');
+        a.classList.toggle('hidden', !(tag==='all' || tags.includes(tag))); 
+      });
+    }));
+
+    // --- Notice slider ---
+    const track = document.getElementById('noticeTrack');
+    const slides = track.children.length; let idx = 0; let auto = setInterval(nextNotice, 4000);
+    function updateSlide(){ track.style.transform = `translateX(-${idx*100}%)`; }
+    function nextNotice(){ idx = (idx+1)%slides; updateSlide(); }
+    function prevNotice(){ idx = (idx-1+slides)%slides; updateSlide(); }
+    document.getElementById('nextNotice').addEventListener('click', ()=>{ nextNotice(); restartAuto(); });
+    document.getElementById('prevNotice').addEventListener('click', ()=>{ prevNotice(); restartAuto(); });
+    function restartAuto(){ clearInterval(auto); auto = setInterval(nextNotice, 4000); }
+
+    // --- Classnote modal ---
+    const notesModal = document.getElementById('notesModal');
+    const notesTitle = document.getElementById('notesTitle');
+    const notesBody = document.getElementById('notesBody');
+    window.openNotes = (chapter, lectures)=>{
+      notesTitle.textContent = chapter;
+      notesBody.innerHTML = '';
+      (lectures||[]).forEach(l=>{
+        const a = document.createElement('a');
+        a.href = l.f; a.download = '';
+        a.textContent = l.n; a.className = 'block px-4 py-3 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800';
+        notesBody.appendChild(a);
+      });
+      notesModal.classList.remove('hidden');
+    }
+    window.closeNotes = ()=> notesModal.classList.add('hidden');
+
+    // --- QBank modal ---
+    const qbankModal = document.getElementById('qbankModal');
+    const qbankOpts = document.getElementById('qbankOpts');
+    const qbankTitle = document.getElementById('qbankTitle');
+    const qOptions = [
+      { n:'Gyaanmulok', f:'gyaanmulok.pdf' },
+      { n:'Onudhabonmulok', f:'onudhabonmulok.pdf' },
+      { n:'CQ', f:'cq.pdf' },
+      { n:'MCQ', f:'mcq.pdf' },
+      { n:'Admission MCQ', f:'admission_mcq.pdf' },
+      { n:'Written', f:'written.pdf' }
+    ];
+    window.openQbank = (chapter)=>{
+      qbankTitle.textContent = chapter;
+      qbankOpts.innerHTML = '';
+      qOptions.forEach(o=>{
+        const a = document.createElement('a'); a.href=o.f; a.download='';
+        a.className='px-3 py-2 rounded-lg border border-gray-200 dark:border-gray-700 hover:bg-gray-50 dark:hover:bg-gray-800 text-center'; a.textContent=o.n;
+        qbankOpts.appendChild(a);
+      });
+      qbankModal.classList.remove('hidden');
+    }
+    window.closeQbank = ()=> qbankModal.classList.add('hidden');
+
+    // --- Result button (confetti + redirect) ---
+    const resultBtn = document.getElementById('resultBtn');
+    resultBtn.addEventListener('click', ()=>{ confetti(); setTimeout(()=>{ window.location.href = '#'; /* set your result URL */ }, 900); });
+    function confetti(){
+      const c = document.createElement('canvas'); c.width = innerWidth; c.height = innerHeight; c.style.position='fixed'; c.style.inset='0'; c.style.pointerEvents='none'; c.style.zIndex='60'; document.body.appendChild(c);
+      const ctx = c.getContext('2d'); const pieces=[]; const COLORS=['#14d39a','#3b82f6','#f59e0b','#ef4444'];
+      for(let i=0;i<150;i++){ pieces.push({ x:Math.random()*c.width, y:-20, r:6+Math.random()*6, vy:2+Math.random()*3, vx:-2+Math.random()*4, color:COLORS[i%COLORS.length] }); }
+      let t=0; const loop=()=>{ ctx.clearRect(0,0,c.width,c.height); pieces.forEach(p=>{ p.x+=p.vx; p.y+=p.vy; ctx.beginPath(); ctx.arc(p.x,p.y,p.r,0,Math.PI*2); ctx.fillStyle=p.color; ctx.fill(); }); t++; if(t<120) requestAnimationFrame(loop); else document.body.removeChild(c); }; loop();
+    }
+  </script>
+</body>
+</html>
